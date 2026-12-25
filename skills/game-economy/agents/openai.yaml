@@ -1,0 +1,4 @@
+interface:
+  display_name: "成长、经济与存档"
+  short_description: "核对资源从获得到消耗的每次转移，让重试和旧档保持可信。"
+  default_prompt: "用 $game-economy 按玩家的新规则接入独立奖励，确保普通奖励、重载、满仓和旧航程都正确。"

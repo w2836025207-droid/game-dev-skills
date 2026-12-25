@@ -1,0 +1,4 @@
+interface:
+  display_name: "试玩验收与缺陷复测"
+  short_description: "锁定被测版本，从玩家操作重现问题，核对证据和未验证边界。"
+  default_prompt: "用 $game-qa 验收这次改动，先复现原问题，再用交付版本检查副作用，单列无法验证的项目。"

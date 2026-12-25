@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏制作与版本规划"
+  short_description: "从当前可玩版本和玩家反馈出发，决定下一版最值得做的事。"
+  default_prompt: "用 $game-production 盘点当前试玩和未验证项，按玩家可见的变化排下一版，并写清首个可玩目标。"

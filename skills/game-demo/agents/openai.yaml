@@ -1,0 +1,4 @@
+interface:
+  display_name: "开发演示与实战回放"
+  short_description: "固定构建、种子和输入，做一段能够证明玩法变化的游戏演示。"
+  default_prompt: "用 $game-demo 在同一种子下演示两种打法，标明取景和辅助方式，录到战后结果并验收视频。"

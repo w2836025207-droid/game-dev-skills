@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏动画与战斗特效"
+  short_description: "用真实事件驱动演出，核验时间、锚点、层级与低特效回退。"
+  default_prompt: "用 $game-vfx 把这套效果接入真实事件，检查暂停、重播、密集叠加和关闭特效后的战斗结果。"

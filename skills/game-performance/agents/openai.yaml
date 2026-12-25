@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏性能与卡顿排查"
+  short_description: "从帧时间尾部和同场景对照定位瓶颈，避免只优化平均帧率。"
+  default_prompt: "用 $game-performance 分析这批逐帧记录，分场景找长帧和卡顿段，提出一次只改变一个因素的复测。"

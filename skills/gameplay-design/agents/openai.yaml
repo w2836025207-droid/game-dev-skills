@@ -1,0 +1,4 @@
+interface:
+  display_name: "核心玩法与重玩性"
+  short_description: "把“更好玩、更耐玩”变成两条能试玩、能比较的真实选择。"
+  default_prompt: "用 $gameplay-design 从现有玩法找一个足以改变两场战斗的决定，给出原型、失败路径和盲玩问题。"

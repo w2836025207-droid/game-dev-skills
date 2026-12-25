@@ -1,0 +1,4 @@
+interface:
+  display_name: "战斗与操控"
+  short_description: "让构型、机动、受击和敌方招式遵守同一套可验证的战斗规则。"
+  default_prompt: "用 $game-combat 追踪一次受击的真实结算，复现最容易误判的构型，再把反制接到玩家操作。"

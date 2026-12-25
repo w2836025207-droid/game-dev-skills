@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏声音设计与接入"
+  short_description: "从玩家需要听懂的信号出发，安排触发、并发、混音和听审。"
+  default_prompt: "用 $game-audio 检查现有音频何时播放、如何抢占、是否连续，并区分离线检查和实际听感。"

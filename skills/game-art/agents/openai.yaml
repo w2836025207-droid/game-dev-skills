@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏美术与资产适配"
+  short_description: "在真实镜头里调整轮廓、厚度、挂点和材质，保留玩法识别。"
+  default_prompt: "用 $game-art 按实际装配比例复核部件厚度、挂点、遮挡和敌我识别，先做好一套再批量处理。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "数值平衡与试玩研究"
+  short_description: "分开检验策略、装备、关卡和真人选择，找出真正影响胜负的因素。"
+  default_prompt: "用 $game-balance 比较两组航程，指出差异来自哪里、哪些数据不能下结论，并给出下一轮可控实验。"

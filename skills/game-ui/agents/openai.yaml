@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏界面与输入"
+  short_description: "让玩家看到的目标、按下的控件和实际执行结果始终相符。"
+  default_prompt: "用 $game-ui 复现鼠标和键盘混用导致的误操作，统一确认入口，再验证正常操作没有失效。"

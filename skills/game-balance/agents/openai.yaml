@@ -1,4 +1,4 @@
 interface:
   display_name: "数值平衡与试玩研究"
-  short_description: "分开检验策略、装备、关卡和真人选择，找出真正影响胜负的因素。"
-  default_prompt: "用 $game-balance 比较两组航程，指出差异来自哪里、哪些数据不能下结论，并给出下一轮可控实验。"
+  short_description: "按相同种子对照装备与胜负，区分单次掉率、整场收获和实际使用。"
+  default_prompt: "用 $game-balance 看看玩家为什么觉得每战都掉装备，按职业和遭遇规模比较，再复算候选概率。"

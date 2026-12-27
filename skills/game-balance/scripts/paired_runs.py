@@ -18,6 +18,7 @@ def load(path, keys, outcome, terminals, intermediate):
     by_key = {}
     seen = set()
     failed = []
+    started = set()
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
         rows = csv.DictReader(source)
         fields = rows.fieldnames or []
@@ -30,6 +31,10 @@ def load(path, keys, outcome, terminals, intermediate):
             status = row[outcome].strip()
             if not all(key) or not status:
                 raise ValueError(f"{path} row {rows.line_num} has an empty key or status")
+            if status == "start" and status in intermediate:
+                if key in started or key in by_key:
+                    raise ValueError(f"{path} another start for {key}. Check event order or include a run ID in --keys")
+                started.add(key)
             seen.add(key)
             if status in intermediate:
                 continue

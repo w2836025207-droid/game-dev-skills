@@ -2,7 +2,7 @@
 
 15 个可以独立使用的中文 Codex 技能，覆盖立项、玩法、战斗、关卡、美术、音效、平衡、验收和交付。案例来自《边境赏金》的多轮开发与试玩。项目里的舰船、数值和按键只用于说明方法，使用时按自己的游戏调整。
 
-[下载技能包](downloads/game-dev-skills.zip?raw=1) · [按问题选技能](#按当前问题选技能) · [开发经验](#最值得带到下一款游戏的经验) · [只读工具](#五个可直接用的只读工具)
+[下载技能包](downloads/game-dev-skills.zip?raw=1) · [本次更新](#12-月-27-日实战更新) · [按问题选技能](#按当前问题选技能) · [开发经验](#最值得带到下一款游戏的经验) · [只读工具](#七个可直接用的只读工具)
 
 ## 安装与使用
 
@@ -13,6 +13,20 @@
 例如，可以直接在 Codex 输入下面这句话。
 
 > 用 `$gameplay-design` 和 `$game-balance` 分析前两关为什么容易重复。从同一个起点设计两种值得尝试的打法，列出玩家要付出的代价和下一场能得到的好处。
+
+## 12 月 27 日实战更新
+
+这次从《边境赏金》的开放星海、内容重制和试玩交付中，给 12 个已有技能补了可复用的操作和反例。15 个技能仍可分别安装。以下数字来自特定版本的自动回放和离屏采样，不能用来推断其他游戏的掉率或真人感受。
+
+| 遇到的具体问题 | 先做一次什么测试 | 打开对应方法 |
+|---|---|---|
+| 星图很大，开起来却像在选关 | 不点站直接出港，临时改道、带货跨区，观察返程中的势力变化 | [连续世界与阵营](skills/game-levels/references/open-world.md) |
+| 自动返航反而冲进敌区 | 固定进场姿态，逐步延迟按键，区分转向和真正刹停 | [操控与避障](skills/game-combat/references/components.md) |
+| 准星没挡住，船身却被提示压住 | 对照 4,952 对画面，中心命中始终为零，两步都压住轮廓顶点的样本从 646 降到 0 | [动态遮挡](skills/game-ui/SKILL.md) |
+| 编辑器里写了“穿透”，实战只是加了属性 | 让敌弹穿过无人机并命中后方目标，再查迁移前的占位加成是否消失 | [内容编辑与迁移](skills/game-architecture/references/authoring.md) |
+| 奖励总感觉每场都有 | 分开统计胜场、合格目标与件数。1,390 对胜场里，出现额外奖励的场次从 592 降到 420 | [掉落对照](skills/game-balance/SKILL.md) |
+| 降低掉率后旧档无法领奖 | 用旧程序做出正好落在两版阈值之间的未领取存档，测续玩、再领和新开 | [领取凭证](skills/game-economy/references/receipt.md) |
+| 试玩玩家拿到的究竟是哪一包 | 在两个独立解压目录放入同一份修改，分别启动。核对允许的差异与真实下载内容 | [分包到下载](skills/game-release/references/channels.md) |
 
 ## 从一个值得玩的决定开始
 
@@ -93,7 +107,7 @@
 - **“这东西不好用。”** 先用 `$game-ui` 或 `$game-combat` 查是否能按预期触发。再用 `$game-balance` 比较收益和放弃的代价，避免拿数值去修输入问题。
 - **“可以给我试玩了吗？”** `$game-qa` 复查关键要求，`$game-release` 对照真实交付包。要演示时用 `$game-demo` 记录证据。
 
-## 五个可直接用的只读工具
+## 七个可直接用的只读工具
 
 从对应技能目录运行，参数样例与输入格式见各技能。脚本不写游戏或存档，结果输出到终端。视频检查另需 FFprobe。
 
@@ -101,6 +115,8 @@
 |---|---|
 | [routes.py](skills/game-levels/scripts/routes.py) | 分层关卡图是否存在死路，有几条完整路径，能否绕过指定节点类型 |
 | [paired_runs.py](skills/game-balance/scripts/paired_runs.py) | 同种子里双方都赢、各自独赢和都没赢的次数，哪些记录缺失或重复 |
+| [drop_rates.py](skills/game-balance/scripts/drop_rates.py) | 用配对抽样值核对两个掉率阈值，分开报获奖场次、合格目标和物品件数 |
+| [hud_overlap.py](skills/game-ui/scripts/hud_overlap.py) | 按画面身份核对遮挡，找出新引入的遮挡和配对漂移 |
 | [frame_stats.py](skills/game-performance/scripts/frame_stats.py) | 连续逐帧样本中各场景的 P50、P95、P99 与连续长帧 |
 | [check_package.py](skills/game-release/scripts/check_package.py) | 安装目录、内部清单和 ZIP 哪些文件不同 |
 | [check_replay.py](skills/game-demo/scripts/check_replay.py) | 视频解码帧数是否和章节一致，区间有无缺口，时长是否符合要求 |
@@ -114,4 +130,4 @@
 python -X utf8 -B tests/check_skills.py
 ```
 
-脚本核对 15 个技能的元数据、资源引用、模板和 ZIP，使用临时样例检查四个只读工具的 15 种正常与异常情况。回放检查工具还需要 FFprobe 与实际视频，仓库中不附带录像。加上 `--installed` 可以核对本机已安装的全部 15 份副本。如果本机有 Codex 的 `skill-creator` 校验脚本，也会调用它。
+脚本核对 15 个技能的元数据、资源引用、模板和 ZIP，使用临时样例检查六个只读工具的 34 种正常与异常情况。回放检查工具还需要 FFprobe 与实际视频，仓库中不附带录像。加上 `--installed` 可以核对本机已安装的全部 15 份副本。如果本机有 Codex 的 `skill-creator` 校验脚本，也会调用它。

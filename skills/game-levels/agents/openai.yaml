@@ -1,4 +1,4 @@
 interface:
   display_name: "关卡、地图与事件"
-  short_description: "让地图给出可达、有代价、有后续的不同路线，并用真实路径核验。"
-  default_prompt: "用 $game-levels 检查这张路线图并指出可达死路、绕过必要节点的路径和缺少后果的选择。"
+  short_description: "区分分支路线和自由探索，实测跨区、势力争地、回程与事件后果。"
+  default_prompt: "用 $game-levels 从同一开局验证直达、临时改道、跨区返程和读档，指出哪里仍限制了探索。"

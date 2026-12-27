@@ -1,4 +1,4 @@
 interface:
   display_name: "游戏构建与试玩交付"
-  short_description: "从版本身份到独立解压复测，交付能直接打开、能核对、能回退的试玩。"
-  default_prompt: "用 $game-release 核对这份试玩包与目标目录是否逐文件一致，指出还需哪些实装检查。"
+  short_description: "区分试玩包、完整版与开发工具，核对本地构建、旧档和公开下载。"
+  default_prompt: "用 $game-release 比对试玩版和完整版的特性与文件清单，核对实包启动、存档隔离和交付版本。"

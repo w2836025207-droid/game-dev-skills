@@ -146,6 +146,60 @@ def exercise(root):
         manifest.write_text("0"*64+"  ../outside\n",encoding="utf8")
         sample("bad_manifest_path",compare(2) is None)
 
+        a.write_text(header+"1,s,x,won\n1,s,x,start\n", encoding="utf8")
+        sample("restart_after_result", paired(2) is None)
+        a.write_text(header+"1,s,x,start\n1,s,x,start\n1,s,x,won\n", encoding="utf8")
+        sample("reused_run_key", paired(2) is None)
+
+        drops = folder/"战后.csv"
+        labels = "seed,mode,role,node,attempt,enemy,eligible,rolls,oldCuts,newCuts\n"
+        first = "1,a,scout,p,1,2,2,44|45,2,1\n"
+        blank = "1,a,scout,q,1,2,0,,0,0\n"
+        boosted = "1,a,salvage,p,1,2,2,64|65,2,1\n"
+        def rewards(data, *flags, code=0, header=labels):
+            drops.write_text(header+data, encoding="utf-8-sig")
+            return run("game-balance", "drop_rates.py", drops, "--before", 65, "--after", 45,
+                       *flags, code=code)
+        checked = rewards(first+blank+boosted, "--bonus", "salvage=20")
+        overall = checked["overall"]
+        sample("drop_boundaries_and_boost",
+               checked["checked_observed"] and overall["before"]["items"]==4
+               and overall["after"]["items"]==2 and overall["fewer"]==2 and overall["more"]==0)
+        sample("drop_distinct_denominators",
+               overall["eligible_victories"]==2 and overall["eligible_targets"]==4
+               and overall["before"]["multiple_drops"]==2
+               and overall["after"]["per_victory_pct"]==66.667 and overall["after"]["per_eligible_pct"]==50)
+        sample("no_trials_no_rate", rewards(blank)["overall"]["after"]["per_eligible_pct"] is None)
+        sample("reject_wrong_observation", rewards(boosted, code=2) is None)
+        sample("reject_renamed_columns", rewards(first, header=labels.lower(), code=2) is None)
+        sample("simulate_explicitly", not rewards(first.split(",2,1\n")[0]+"\n", "--simulate-only",
+               header=labels.split(",oldCuts")[0]+"\n")["checked_observed"])
+        sample("reject_extra_roll", rewards(first.replace("44|45","44|45|3"), code=2) is None)
+        sample("reject_invalid_roll", rewards(first.replace("44|45","44|100"), code=2) is None)
+        sample("reject_reused_battle", rewards(first+first, code=2) is None)
+        sample("reject_unknown_bonus", rewards(first,"--bonus","misspelled=20",code=2) is None)
+
+        old, new = folder/"旧.csv", folder/"新.csv"
+        hud_fields = "width,seed,fast,frame,clock,x,y,bridge,inside,previousInside\n"
+        f1 = "720,3,1,1,0.3,100,200,False,5,1\n"
+        f2 = "720,3,1,2,0.5,101,203,0,0,0\n"
+        f3 = "720,3,1,3,0.6,104,208,1,0,1\n"
+        old.write_text(hud_fields+f1+f2+f3, encoding="utf8")
+        def overlap(data, *flags, code=0):
+            new.write_text(hud_fields+data, encoding="utf-8-sig")
+            return run("game-ui", "hud_overlap.py", old, new, *flags, code=code)
+        check = overlap(f3.replace(",1,0,1\n",",0,0,1\n")+f2.replace(",0,0,0\n",",0,1,1\n")
+                        +f1.replace("5,1\n","0,1\n"))
+        sample("hud_frame_identity", check["paired"]==3 and check["center"]["cleared"]==1 and
+               check["current_vertex_hits"]["before"]==1 and check["both_steps"]["cleared"]==1
+               and check["both_steps"]["introduced"]==1 and check["both_steps"]["examples_introduced"][0]["frame"]=="2")
+        sample("hud_missing_frame", overlap(f1+f2,code=2) is None)
+        sample("hud_duplicate_frame", overlap(f1+f2+f3+f1,code=2) is None)
+        sample("hud_drift", overlap(f1.replace("0.3","0.4")+f2+f3,code=2) is None)
+        sample("hud_tolerance_boundary", overlap(f1.replace("0.3","0.4")+f2+f3,"--tolerance","0.1")["paired"]==3)
+        sample("hud_invalid_coordinate", overlap(f1.replace("100","NaN")+f2+f3,code=2) is None)
+        sample("hud_invalid_count", overlap(f1.replace("5,1\n","-1,1\n")+f2+f3,code=2) is None)
+
     return results
 
 def check_download(info):
